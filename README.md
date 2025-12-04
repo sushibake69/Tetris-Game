@@ -26,15 +26,6 @@ A simple, interactive Tetris game built with vanilla HTML, CSS, and JavaScript.
 - **Pause Button** - Pause the game
 - **New Game Button** - Start a fresh game
 
-## How to Play
-
-1. Open `index.html` in your web browser
-2. Use arrow keys to move and rotate falling blocks
-3. Complete horizontal lines to clear them and earn points
-4. Hold blocks strategically using the H key
-5. Watch out! The game speeds up as your score increases
-6. Try to get the highest score possible before the blocks reach the top
-
 ## Game Mechanics
 
 - **Scoring**:
@@ -47,19 +38,6 @@ A simple, interactive Tetris game built with vanilla HTML, CSS, and JavaScript.
   - Every 1000 points: Game gets 50ms faster
   - Maximum speed: 150ms
   - Increases smoothly as you play
-
-## Technical Stack
-
-- **HTML5** - Structure and layout
-- **CSS3** - Styling with animations and gradients
-- **Vanilla JavaScript** - Game logic and controls
-- **Web Audio API** - Sound effects
-
-## Files
-
-- `index.html` - Main game structure
-- `style.css` - All styling and animations
-- `script.js` - Game logic and mechanics
 
 ## Browser Compatibility
 
