@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <h2>Tetris</h2>
+            
+            <div class="score-display">
+                Score: <span id="score">0</span>
+            </div>
+
+            <div class="next-piece">
+                <p style="margin-bottom: 10px;">Hold Piece:</p>
+                <div class="next-preview" id="holdPreview"></div>
+            </div>
+
+            <div class="controls">
+                <p><strong>Controls:</strong></p>
+                <p>← → : Move</p>
+                <p>↓ : Slow Drop</p>
+                <p>↑ : Rotate</p>
+                <p>Space : Fast Drop</p>
+                <p>H : Hold</p>
+                <p>P : Pause</p>
+            </div>
+
+            <button id="pauseBtn">Pause</button>
+            <button id="resetBtn">New Game</button>
+        </div>
+
+        <div class="game-board" id="gameBoard"></div>
+
+        <div class="sidebar">
+            <div class="next-piece">
+                <p style="margin-bottom: 10px;">Next Piece:</p>
+                <div class="next-preview" id="nextPreview"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="game-over" id="gameOver">
+        <h1>Game Over!</h1>
+        <p>Final Score: <span id="finalScore">0</span></p>
+        <button onclick="location.reload()">Play Again</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

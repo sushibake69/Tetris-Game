@@ -1,0 +1,218 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    font-family: 'Arial', sans-serif;
+}
+
+.container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+    padding: 20px;
+    flex-wrap: wrap;
+}
+
+.game-board {
+    display: grid;
+    grid-template-columns: repeat(10, 30px);
+    grid-template-rows: repeat(20, 30px);
+    gap: 1px;
+    background-color: #000;
+    padding: 10px;
+    border: 3px solid #fff;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.cell {
+    width: 30px;
+    height: 30px;
+    background-color: #1a1a1a;
+    border: 1px solid #333;
+    transition: all 0.1s ease;
+}
+
+.cell.filled {
+    background-color: #00ff00;
+    border: 1px solid #00aa00;
+    box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
+.cell.active {
+    background-color: #ffff00;
+    border: 1px solid #ffaa00;
+    box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.5);
+}
+
+/* Stacking animation */
+@keyframes stackPulse {
+    0% {
+        transform: scale(1);
+        box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.5), 0 0 10px rgba(255, 255, 255, 0.5);
+    }
+    50% {
+        transform: scale(1.1);
+        box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.5), 0 0 20px rgba(255, 255, 255, 1);
+    }
+    100% {
+        transform: scale(1);
+        box-shadow: inset 0 0 3px rgba(0, 0, 0, 0.5);
+    }
+}
+
+.cell.stack-animation {
+    animation: stackPulse 0.3s ease-out;
+}
+
+/* Line clear animation */
+@keyframes lineClear {
+    0% {
+        opacity: 1;
+        transform: scaleX(1);
+        background-color: inherit;
+    }
+    50% {
+        opacity: 1;
+        transform: scaleX(1.05);
+        background-color: #ffffff;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 1);
+    }
+    100% {
+        opacity: 0;
+        transform: scaleX(0);
+    }
+}
+
+.cell.line-clear-animation {
+    animation: lineClear 0.4s ease-out forwards;
+}
+
+/* Drop animation */
+@keyframes dropIn {
+    0% {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cell.drop-animation {
+    animation: dropIn 0.2s ease-out;
+}
+
+.sidebar {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    color: white;
+    min-width: 200px;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.sidebar h2 {
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.score-display {
+    font-size: 18px;
+    margin-bottom: 20px;
+    padding: 10px;
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 5px;
+}
+
+.next-piece {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 10px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.next-preview {
+    display: grid;
+    grid-template-columns: repeat(4, 20px);
+    grid-template-rows: repeat(4, 20px);
+    gap: 1px;
+    background-color: #000;
+    padding: 5px;
+}
+
+.next-preview .cell {
+    width: 20px;
+    height: 20px;
+}
+
+.controls {
+    background-color: rgba(0, 0, 0, 0.3);
+    padding: 15px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+}
+
+.controls p {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 16px;
+    background-color: #ff6b6b;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+button:hover {
+    background-color: #ff5252;
+}
+
+button:active {
+    background-color: #ff4040;
+}
+
+.game-over {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: rgba(0, 0, 0, 0.9);
+    color: white;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    display: none;
+    z-index: 1000;
+    border: 3px solid #ff6b6b;
+}
+
+.game-over h1 {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.game-over p {
+    font-size: 24px;
+    margin-bottom: 20px;
+}
+
+.game-over button {
+    margin-top: 20px;
+}
